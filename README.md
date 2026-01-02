@@ -3,7 +3,20 @@
 A distributed system simulation for managing High-Performance Computing (HPC) nodes. This project simulates an **AMD Instinct MI300X** GPU cluster with real-time monitoring, RDMA fabric health checks, and dynamic node discovery.
 
 ![Project Status](https://img.shields.io/badge/Status-Active-success)
-![Stack](https://img.shields.io/badge/Stack-FastAPI_React_Redis-blue)
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-Ready-326CE5?logo=kubernetes&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white)
+
+---
+
+## 📸 Dashboard Preview
+
+![AI Cluster Dashboard](assets/dashboard-screenshot.png)
+
+*Real-time monitoring of GPU cluster with temperature, VRAM usage, RDMA fabric status, and node health visualization.*
 
 ---
 

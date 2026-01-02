@@ -64,6 +64,27 @@ spec:
         image: ai-cluster-backend:latest
         imagePullPolicy: IfNotPresent  # <--- CRITICAL FIX
         command: ["python", "src/server.py"]
+        ports:
+        - containerPort: 8000
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 15
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
         env:
         - name: REDIS_HOST
           value: "redis"
