@@ -1,0 +1,94 @@
+# --- 1. Database (Redis) ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+spec:
+  ports:
+  - port: 6379
+    targetPort: 6379
+  selector:
+    app: redis
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+spec:
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+      - name: redis
+        image: redis:alpine
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+
+---
+# --- 2. Backend API (The Brain) ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 8000
+    targetPort: 8000
+  selector:
+    app: backend
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: ai-cluster-backend:latest
+        imagePullPolicy: IfNotPresent  # <--- CRITICAL FIX
+        command: ["python", "src/server.py"]
+        env:
+        - name: REDIS_HOST
+          value: "redis"
+
+---
+# --- 3. GPU Agents (The Workers) ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gpu-agents
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: agent
+  template:
+    metadata:
+      labels:
+        app: agent
+    spec:
+      containers:
+      - name: agent
+        image: ai-cluster-backend:latest
+        imagePullPolicy: IfNotPresent  # <--- CRITICAL FIX
+        command: ["python", "src/agent.py"]
+        env:
+        - name: CONTROLLER_URL
+          value: "http://backend:8000/api/heartbeat"

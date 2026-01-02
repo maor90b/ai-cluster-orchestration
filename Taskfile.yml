@@ -1,0 +1,41 @@
+version: '3'
+
+tasks:
+  setup:
+    desc: Install ALL dependencies (Python + Node + Redis)
+    cmds:
+      - pip install --upgrade pip
+      - pip install -r requirements.txt
+      - echo "📦 Installing Dashboard Server dependencies..."
+      - cd web-dashboard && npm install
+      - echo "📦 Installing React Client dependencies..."
+      - cd web-dashboard/client && npm install
+      - echo "✅ Workspace Ready!"
+
+  start-db:
+    desc: Start Redis in background
+    cmds:
+      - sudo service redis-server start
+
+  start-server:
+    desc: Run the Python Orchestrator
+    deps: [start-db]
+    cmds:
+      - python src/server.py
+
+  start-agent:
+    desc: Run a GPU Worker Agent
+    cmds:
+      - python src/agent.py
+
+  start-web:
+    desc: Run the Node.js BFF (Backend for Frontend)
+    dir: web-dashboard
+    cmds:
+      - node server.js
+
+  start-client:
+    desc: Run the React UI
+    dir: web-dashboard/client
+    cmds:
+      - npm start

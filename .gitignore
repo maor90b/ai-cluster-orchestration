@@ -1,0 +1,32 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.log
+
+# --- Node.js / React (Crucial!) ---
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# React Build Output
+web-dashboard/client/build/
+web-dashboard/client/dist/
+
+# --- System / IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Redis ---
+dump.rdb
+
+# --- Environment Secrets (Security) ---
+.env
+.env.local

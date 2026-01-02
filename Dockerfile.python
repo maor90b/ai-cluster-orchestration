@@ -1,0 +1,19 @@
+# Updated to use Python 3.13
+FROM python:3.13-bookworm
+
+WORKDIR /app
+
+# Install dependencies
+COPY requirements.txt .
+
+# FIX: Added --trusted-host flags to bypass corporate firewall SSL errors
+RUN pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org -r requirements.txt
+
+# COPY the 'src' folder into the container
+COPY src/ /app/src/
+
+# Set PYTHONPATH so Python knows where to find modules
+ENV PYTHONPATH=/app
+
+# Default command
+CMD ["python", "src/server.py"]
