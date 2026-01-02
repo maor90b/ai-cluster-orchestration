@@ -84,7 +84,7 @@ class GPUMetrics(BaseModel):
     temperature_c: int
     utilization_pct: int
     memory_used_gb: float
-    memory_total_gb: float
+    memory_total_gb: float = 192.0  # Default for MI300X
     rdma_throughput_gbs: int 
     fabric_status: str       
     status: str
